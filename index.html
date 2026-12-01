@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b53">
+  <meta name="description" content="Registro de medições de aterramento, potenciais de passo e toque e relatório de campo.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>TerraCampo · Medições de aterramento</title>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brandmark">T</span><span>TerraCampo<small>Ensaios de aterramento</small></span></div><span class="tag">● Offline</span></header>
+  <main>
+    <section id="inicio" class="panel active">
+      <p class="eyebrow">Apoio à ABNT NBR 15749</p><h1>Bom trabalho no campo.</h1><p class="intro">Escolha um ensaio. As leituras são guardadas neste aparelho enquanto você trabalha.</p>
+      <div class="home-summary"><div><strong id="res-count">0</strong><span>Pontos de resistência</span></div><div><strong id="potential-count">0</strong><span>Potenciais registrados</span></div></div>
+      <div class="home-actions"><button class="home-card" data-go="resistencia"><span class="home-icon">Ω</span><span><strong>Medir resistência</strong><small>Queda de potencial · três posições</small></span><span aria-hidden="true">›</span></button><button class="home-card" data-go="potenciais"><span class="home-icon">V</span><span><strong>Passo e toque</strong><small>Registre cada ponto medido</small></span><span aria-hidden="true">›</span></button><button class="home-card" data-go="relatorio"><span class="home-icon">▤</span><span><strong>Ver relatório</strong><small>Dados da obra e PDF</small></span><span aria-hidden="true">›</span></button></div>
+      <div class="notice"><strong>Para revisão técnica.</strong> A ferramenta organiza medições, mas não determina conformidade. Confirme o método, os critérios e os limites com a edição da norma e o projeto aplicáveis.</div>
+      <details class="help"><summary>Como usar em campo</summary><ol><li>Preencha os dados da obra em <strong>Relatório</strong>.</li><li>Registre cada ponto em <strong>Resistência</strong> ou <strong>Passo e toque</strong>.</li><li>Confira as leituras e salve o relatório em PDF. Exporte os dados para manter uma cópia.</li></ol></details>
+    </section>
+    <section id="resistencia" class="panel">
+      <div class="section-head"><div><p class="eyebrow">Queda de potencial</p><h2>Resistência de aterramento</h2></div><span class="pill">3 posições</span></div>
+      <p class="hint">Marque a estaca de corrente, informe a distância e anote as três leituras. Use um nome diferente para cada ponto.</p>
+      <div class="grid two"><label>Distância até a estaca de corrente <span>m</span><input id="distance" type="text" inputmode="decimal" placeholder="Ex.: 30"></label><label>Identificação do ponto<input id="point" type="text" placeholder="Ex.: Malha principal"></label></div>
+      <div class="positions"><div><span>57% · sonda</span><strong id="pos57">—</strong></div><div><span>62% · sonda</span><strong id="pos62">—</strong></div><div><span>67% · sonda</span><strong id="pos67">—</strong></div></div>
+      <h3>Leituras do terrômetro</h3><div class="grid three"><label>57% <span>Ω</span><input id="r57" type="text" inputmode="decimal" placeholder="0,00"></label><label>62% <span>Ω</span><input id="r62" type="text" inputmode="decimal" placeholder="0,00"></label><label>67% <span>Ω</span><input id="r67" type="text" inputmode="decimal" placeholder="0,00"></label></div>
+      <div class="result"><div><span>Média das três leituras</span><strong id="avg">—</strong></div><div><span>Diferença lateral / leitura central</span><strong id="variation">—</strong></div></div><p id="res-message" class="feedback">Preencha as três leituras para conferir o patamar.</p>
+      <button id="save-resistance" class="primary wide">Salvar este ponto</button><p id="res-save-message" class="feedback" role="status"></p>
+      <h3>Pontos registrados <span id="res-list-count"></span></h3><div id="resistance-list" class="measurement-list"></div>
+      <p class="formula">Critério de triagem exibido: |R₆₇ − R₅₇| ÷ R₆₂ × 100. A média é (R₅₇ + R₆₂ + R₆₇) ÷ 3. Confira a aplicabilidade do método e o critério na edição da norma utilizada.</p>
+    </section>
+    <section id="potenciais" class="panel">
+      <div class="section-head"><div><p class="eyebrow">Medições na superfície do solo</p><h2>Potenciais de passo e toque</h2></div></div>
+      <p class="hint">Registre a tensão medida e a corrente injetada em cada ponto. A razão U/I é mostrada para conferência; a avaliação de segurança depende dos dados e limites do projeto.</p>
+      <div class="grid two"><label>Tipo<select id="potential-type"><option value="toque">Toque</option><option value="passo">Passo</option></select></label><label>Local da medição<input id="potential-place" placeholder="Ex.: Portão de acesso"></label><label>Tensão medida <span>V</span><input id="potential-voltage" type="text" inputmode="decimal" placeholder="0,00"></label><label>Corrente de ensaio <span>A</span><input id="potential-current" type="text" inputmode="decimal" placeholder="0,00"></label></div>
+      <button id="add-potential" class="primary wide">Salvar medição</button><p id="potential-error" class="feedback" role="status"></p>
+      <div id="potential-list" class="measurement-list"></div>
+    </section>
+    <section id="relatorio" class="panel">
+      <div class="section-head"><div><p class="eyebrow">Documento de campo</p><h2>Relatório de medições</h2></div></div>
+      <div class="grid two"><label>Cliente / obra<input id="client" placeholder="Nome do cliente ou obra"></label><label>Local / endereço<input id="location" placeholder="Local do ensaio"></label><label>Data do ensaio<input id="date" type="date"></label><label>Responsável técnico<input id="professional" placeholder="Nome do responsável"></label><label>Instrumento / modelo<input id="instrument" placeholder="Modelo do terrômetro"></label><label>Nº de série / calibração<input id="calibration" placeholder="Identificação e validade"></label></div>
+      <label>Condições e observações<textarea id="notes" rows="4" placeholder="Condições do solo e do tempo, método, interferências, pontos de ensaio, limitações..."></textarea></label>
+      <div class="actions"><button id="print" class="primary">Salvar ou imprimir PDF</button><button id="export" class="secondary">Exportar dados</button><label class="secondary import-label">Importar dados<input id="import" type="file" accept="application/json" hidden></label></div>
+      <div id="report-check" class="report-check" role="status"></div>
+      <p class="hint">Os dados ficam somente neste aparelho. Exporte o arquivo para manter uma cópia de segurança ou transferir para outro celular.</p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Menu principal"><button data-tab="inicio" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Início</span></button><button data-tab="resistencia"><span class="nav-icon" aria-hidden="true">Ω</span><span>Resistência</span></button><button data-tab="potenciais"><span class="nav-icon" aria-hidden="true">⚡</span><span>Passo/toque</span></button><button data-tab="relatorio"><span class="nav-icon" aria-hidden="true">▤</span><span>Relatório</span></button></nav>
+  <footer>TerraCampo · Protótipo para revisão técnica</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
